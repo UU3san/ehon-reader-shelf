@@ -1,6 +1,6 @@
 <!doctype html><html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><meta name="theme-color" content="#174f49"><link rel="manifest" href="manifest.webmanifest"><title>えほん音声本棚</title><style>
 *{box-sizing:border-box}body{margin:0;background:#f3f5f1;color:#183631;font-family:system-ui,-apple-system,"Segoe UI",sans-serif;font-size:16px}button,select,input{font:inherit}button{cursor:pointer;color:inherit}button:disabled{opacity:.5;cursor:default}header{background:#174f49;color:white;padding:18px 18px 16px}header>div{max-width:920px;margin:auto;display:flex;align-items:center;justify-content:space-between;gap:8px}h1{margin:0;font-size:23px;letter-spacing:.03em}header small{color:#d6e5da;font-size:12px}main{max-width:960px;margin:0 auto;padding:18px 14px 160px}h2{font-size:22px;margin:10px 0 4px}.sub{margin:0 0 16px;color:#64766e;font-size:14px}.toolbar{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;margin-bottom:14px}.btn{border:1px solid #b7cec4;background:#fff;border-radius:10px;padding:10px 13px;font-weight:650}.primary{background:#17665a;color:white;border-color:#17665a}.notice{background:#e4eee6;border-radius:10px;padding:11px 13px;font-size:13px;white-space:pre-line;margin-bottom:16px}.notice.error{background:#f8e5df;color:#a12721}.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.tile{border:1px solid #d6dfd8;background:white;border-radius:13px;overflow:hidden;text-align:left;padding:0;min-width:0;box-shadow:0 2px 5px #193a3210}.tile:focus-visible,.btn:focus-visible{outline:3px solid #38a89b;outline-offset:2px}.tile img{width:100%;height:100%;display:block;object-fit:contain}.picture{background:#e9ece5;height:118px;display:flex;align-items:center;justify-content:center;overflow:hidden}.cover .picture{height:190px}.info{padding:10px 11px;display:flex;gap:8px;align-items:center;justify-content:space-between;min-height:56px}.info b{font-size:14px;overflow-wrap:anywhere}.info small{display:block;color:#6a7971;font-size:12px;margin-top:4px}.playmark{width:32px;height:32px;flex:none;border-radius:50%;background:#e4f0e8;color:#17665a;display:grid;place-items:center;font-size:16px}.active{border:2px solid #187568;box-shadow:0 0 0 2px #c9e5d8}.active .playmark{background:#17665a;color:white}.hidden,[hidden]{display:none!important}.empty{padding:30px 12px;background:white;border:1px dashed #b7cec4;border-radius:12px;text-align:center}.foot{position:fixed;bottom:0;left:0;right:0;background:#fff;border-top:1px solid #c9d8cd;box-shadow:0 -4px 16px #143c3010;padding:12px 14px calc(12px + env(safe-area-inset-bottom,0px));z-index:5}.foot>div{max-width:920px;margin:auto}.now{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:9px}.now b{font-size:14px}.now small{font-size:12px;color:#64766e}.controls{display:flex;gap:6px;align-items:center;justify-content:space-between;flex-wrap:wrap}.controls .btn{font-size:14px;padding:9px 11px;min-height:40px}.controls select{border:1px solid #b7cec4;border-radius:9px;background:#fff;color:#183631;padding:9px 5px}.timebar{height:4px;background:#e4eae5;border-radius:3px;overflow:hidden;margin:7px 0}.timebar span{display:block;width:0;height:100%;background:#17665a}@media(min-width:650px){.grid{grid-template-columns:repeat(4,minmax(0,1fr))}.picture{height:150px}.cover .picture{height:235px}main{padding:24px 20px 150px}}@media(max-width:370px){.picture{height:100px}.cover .picture{height:175px}.controls .btn{padding:7px}.info{padding:8px}}
-</style></head><body><header><div><h1>えほん音声本棚</h1><small>サムネイル版 0.1</small></div></header><main><div class="toolbar"><button id="back" class="btn" hidden>← 本棚へ</button><div id="libcount">教材未登録</div><button id="import" class="btn">＋ 教材ZIP</button><input id="file" type="file" hidden></div><div id="status" class="notice" role="status">教材を確認しています…</div><section id="shelf"><h2>本棚</h2><p class="sub">読みたい本の表紙を選んでください。</p><div id="books" class="grid"></div></section><section id="reader" hidden><h2 id="bookTitle"></h2><p class="sub" id="bookSub">ページをタップすると音声が流れます。</p><div id="pages" class="grid"></div></section></main><footer id="player" class="foot" hidden><div><div class="now"><b id="nowPage">ページを選んでください</b><small id="playState">停止中</small></div><div class="timebar"><span id="bar"></span></div><div class="controls"><button id="prev" class="btn" aria-label="前のページ">◀ 前</button><button id="play" class="btn primary">▶ 再生</button><button id="replay" class="btn">↻ 最初から</button><button id="next" class="btn" aria-label="次のページ">次 ▶</button><select id="speed" aria-label="再生速度"><option value="0.5">0.5倍</option><option value="0.75">0.75倍</option><option value="1" selected>1.0倍</option><option value="1.25">1.25倍</option><option value="1.5">1.5倍</option><option value="2">2.0倍</option></select></div><audio id="audio" preload="auto" playsinline></audio></div></footer><script>
+.filters,.editfields{display:flex;gap:10px;flex-wrap:wrap;margin:12px 0}.filters input,.filters select,.editfields input,#editSelection input,#editSelection select{border:1px solid #b7cec4;background:#fff;border-radius:9px;padding:10px;max-width:100%;color:inherit}.editfields label,#editSelection label{display:flex;flex-direction:column;gap:5px;margin:5px 0}.editfields label{flex:1;min-width:130px}.booklist{display:flex;flex-direction:column;gap:8px}.bookrow{display:flex;align-items:center;gap:8px;border:1px solid #d6dfd8;border-radius:12px;background:white;padding:10px}.bookrow .openbook{flex:1;text-align:left;border:0;background:none;padding:7px;min-width:0}.bookrow b{display:block;font-size:17px;overflow-wrap:anywhere}.bookrow small{display:block;color:#64766e;margin-top:4px}.stagechip{color:#17665a;font-weight:700;font-size:12px}.bookrow .btn{font-size:13px}#cameraVideo{width:100%;max-height:55vh;background:#172823;border-radius:12px;object-fit:contain}#editPages{display:grid;grid-template-columns:repeat(auto-fill,minmax(100px,1fr));gap:8px;margin:12px 0}.editpage{padding:4px;min-width:0;background:white;border:1px solid #d6dfd8;border-radius:9px;text-align:left}.editpage img{width:100%;height:85px;object-fit:contain}.editpage small{display:block;overflow-wrap:anywhere}#editSelection{background:white;border:1px solid #d6dfd8;padding:12px;border-radius:12px}.audiochoices{max-height:210px;overflow:auto}.audioitem{display:flex;align-items:center;gap:6px;padding:5px 0;border-bottom:1px solid #eee}.audioitem span{flex:1;overflow-wrap:anywhere;font-size:14px}.audioitem .btn{font-size:12px;padding:7px}.savebar{margin:16px 0}.editfields input{width:100%}</style></head><body><header><div><h1>えほん音声本棚</h1><small>本棚版 0.2</small></div></header><main><div class="toolbar"><button id="back" class="btn" hidden>← 本棚へ</button><div id="libcount">教材未登録</div><button id="import" class="btn">＋ 教材ZIP</button><input id="file" type="file" hidden></div><div id="status" class="notice" role="status">教材を確認しています…</div><section id="shelf"><h2>本棚</h2><p class="sub">タイトルから選択、または表紙をカメラで検索します。</p><div class="toolbar"><button id="scanCover" class="btn primary">表紙をスキャン</button><button id="newBook" class="btn">＋ 絵本を登録</button><button id="exportBooks" class="btn">教材ZIPを書き出す</button></div><div class="filters"><label>Stage <select id="stageFilter"><option value="">すべて</option></select></label><input id="titleFilter" placeholder="タイトル検索" type="search"></div><div id="books" class="booklist"></div></section><section id="cameraPanel" hidden><h2 id="cameraTitle">表紙スキャン</h2><video id="cameraVideo" autoplay playsinline muted></video><p id="cameraInfo" class="notice">カメラ準備中</p><div class="toolbar"><button id="capture" class="btn primary" hidden>撮影・登録</button><button id="cameraClose" class="btn">カメラ終了</button></div></section><section id="editor" hidden><h2 id="editHeading">絵本登録</h2><div class="editfields"><label>タイトル<input id="editTitle" placeholder="絵本名"></label><label>Stage<input id="editStage" list="stageList" placeholder="例：2、1+、未設定"></label><datalist id="stageList"></datalist></div><div class="toolbar"><button id="shootPages" class="btn primary">カメラで連続撮影</button><button id="pickImages" class="btn">写真を追加</button><input id="imageInput" type="file" accept="image/*" multiple hidden><button id="pickAudio" class="btn">MP3等を追加</button><input id="audioInput" type="file" accept="audio/*,.mp3,.wav,.m4a,.ogg,.aac" multiple hidden></div><p id="editInfo" class="notice">最初の写真は表紙になります。撮影後に音声を設定できます。</p><div id="editPages"></div><div id="editSelection" hidden><h3 id="editPageLabel"></h3><label>ページ名 <input id="editPageName"></label><label>種類 <select id="editKind"><option value="cover">表紙</option><option value="page">本文・裏表紙</option></select></label><div class="toolbar"><button id="pageUp" class="btn">↑ 前へ</button><button id="pageDown" class="btn">↓ 後へ</button><button id="replacePhoto" class="btn">画像交換</button><button id="deletePage" class="btn">ページ削除</button></div><input id="replaceInput" type="file" accept="image/*" hidden><label>音声ファイル検索<input id="audioSearch" type="search" placeholder="番号・ファイル名"></label><div id="audioChoices" class="audiochoices"></div><h4>再生順（タップで試聴）</h4><div id="audioSequence"></div><button id="clearSeq" class="btn">このページの音声を全解除</button></div><div class="toolbar savebar"><button id="saveBook" class="btn primary">保存して本棚へ</button><button id="cancelEdit" class="btn">編集を終了（未保存を破棄）</button></div></section><section id="reader" hidden><h2 id="bookTitle"></h2><p class="sub" id="bookSub">ページをタップすると音声が流れます。</p><button id="editCurrent" class="btn">この絵本を編集</button><div id="pages" class="grid" style="margin-top:12px"></div></section></main><footer id="player" class="foot" hidden><div><div class="now"><b id="nowPage">ページを選んでください</b><small id="playState">停止中</small></div><div class="timebar"><span id="bar"></span></div><div class="controls"><button id="prev" class="btn" aria-label="前のページ">◀ 前</button><button id="play" class="btn primary">▶ 再生</button><button id="replay" class="btn">↻ 最初から</button><button id="next" class="btn" aria-label="次のページ">次 ▶</button><select id="speed" aria-label="再生速度"><option value="0.5">0.5倍</option><option value="0.75">0.75倍</option><option value="1" selected>1.0倍</option><option value="1.25">1.25倍</option><option value="1.5">1.5倍</option><option value="2">2.0倍</option></select></div><audio id="audio" preload="auto" playsinline></audio></div></footer><script>
 // ZIP_STORED reader for the Windows exporter. No decompression or external network.
 (function (root) {
     function readZip(buffer) { let u = new Uint8Array(buffer), d = new DataView(buffer), entries = new Map(), p = 0, dec = new TextDecoder('utf-8', { fatal: true }); if (u.length > 320 * 1024 * 1024)
@@ -36,6 +36,202 @@
     } return { manifest: m, entries: e }; }
     root.EhonZip = { parse, readZip };
 })(typeof self !== 'undefined' ? self : globalThis);
+// Local multiscale, oriented binary-feature matching (no network or external libraries).
+(function (root) {
+    'use strict';
+    let seed = 9147;
+    function rnd() { seed = (Math.imul(seed, 1664525) + 1013904323) >>> 0; return seed / 4294967296; }
+    const pairs = [];
+    for (let i = 0; i < 256; i++) {
+        let p = [];
+        for (let j = 0; j < 2; j++) {
+            let x, y;
+            do {
+                x = Math.round((rnd() * 2 - 1) * 12);
+                y = Math.round((rnd() * 2 - 1) * 12);
+            } while (x * x + y * y > 144);
+            p.push(x, y);
+        }
+        pairs.push(p);
+    }
+    function resize(g, w, h, nw, nh) { let a = new Uint8Array(nw * nh); for (let y = 0; y < nh; y++)
+        for (let x = 0; x < nw; x++) {
+            let sx = (x + .5) * w / nw - .5, sy = (y + .5) * h / nh - .5;
+            let ix = Math.max(0, Math.floor(sx)), iy = Math.max(0, Math.floor(sy)), fx = Math.max(0, sx - ix), fy = Math.max(0, sy - iy), i = iy * w + ix, ix1 = Math.min(w - 1, ix + 1), iy1 = Math.min(h - 1, iy + 1);
+            a[y * nw + x] = Math.round((g[i] * (1 - fx) + g[iy * w + ix1] * fx) * (1 - fy) + (g[iy1 * w + ix] * (1 - fx) + g[iy1 * w + ix1] * fx) * fy);
+        } return a; }
+    function blur(g, w, h) { let a = new Uint8Array(g), b = new Uint8Array(g); for (let y = 0; y < h; y++)
+        for (let x = 1; x < w - 1; x++) {
+            let i = y * w + x;
+            a[i] = (g[i - 1] + 2 * g[i] + g[i + 1] + 2) >> 2;
+        } for (let y = 1; y < h - 1; y++)
+        for (let x = 0; x < w; x++) {
+            let i = y * w + x;
+            b[i] = (a[i - w] + 2 * a[i] + a[i + w] + 2) >> 2;
+        } return b; }
+    function extract(g, w, h) {
+        let ratio = Math.min(1, 800 / Math.max(w, h));
+        if (ratio < 1) {
+            let nw = Math.round(w * ratio), nh = Math.round(h * ratio);
+            g = resize(g, w, h, nw, nh);
+            w = nw;
+            h = nh;
+        }
+        let points = [], des = [];
+        for (let level = 0; level < 6; level++) {
+            let s = Math.pow(1.25, level), ww = Math.round(w / s), hh = Math.round(h / s);
+            if (Math.min(ww, hh) < 45)
+                break;
+            let a = blur(resize(g, w, h, ww, hh), ww, hh), n = ww * hh, xx = new Float32Array(n), yy = new Float32Array(n), xy = new Float32Array(n), score = new Float32Array(n);
+            for (let y = 1; y < hh - 1; y++)
+                for (let x = 1; x < ww - 1; x++) {
+                    let i = y * ww + x, dx = a[i + 1] - a[i - 1], dy = a[i + ww] - a[i - ww];
+                    xx[i] = dx * dx;
+                    yy[i] = dy * dy;
+                    xy[i] = dx * dy;
+                }
+            // 3x3 structure tensor, minimum eigenvalue proxy; local non-max suppression.
+            for (let y = 16; y < hh - 16; y++)
+                for (let x = 16; x < ww - 16; x++) {
+                    let i = y * ww + x, A = 0, B = 0, C = 0;
+                    for (let v = -1; v <= 1; v++)
+                        for (let u = -1; u <= 1; u++) {
+                            let j = i + v * ww + u;
+                            A += xx[j];
+                            B += yy[j];
+                            C += xy[j];
+                        }
+                    score[i] = (A * B - C * C) / (A + B + 1);
+                }
+            let cand = [];
+            for (let y = 16; y < hh - 16; y++)
+                for (let x = 16; x < ww - 16; x++) {
+                    let i = y * ww + x, t = score[i];
+                    if (t < 180)
+                        continue;
+                    let ok = true;
+                    for (let v = -2; v <= 2 && ok; v++)
+                        for (let u = -2; u <= 2; u++)
+                            if ((v || u) && score[i + v * ww + u] > t) {
+                                ok = false;
+                                break;
+                            }
+                    if (ok)
+                        cand.push([x, y, t]);
+                }
+            cand.sort((a, b) => b[2] - a[2]);
+            let grid = new Map(), limit = level === 0 ? 420 : level === 1 ? 350 : level === 2 ? 260 : level === 3 ? 200 : 150, count = 0;
+            for (let [x, y] of cand) {
+                let cell = (x >> 4) + ':' + (y >> 4), k = grid.get(cell) || 0;
+                if (k >= 3)
+                    continue;
+                grid.set(cell, k + 1);
+                let mx = 0, my = 0;
+                for (let v = -12; v <= 12; v++) {
+                    let r = Math.floor(Math.sqrt(144 - v * v));
+                    for (let u = -r; u <= r; u++) {
+                        let p = a[(y + v) * ww + x + u];
+                        mx += u * p;
+                        my += v * p;
+                    }
+                }
+                let theta = Math.atan2(my, mx), c = Math.cos(theta), sn = Math.sin(theta), d = new Uint32Array(8);
+                for (let j = 0; j < 256; j++) {
+                    let [x1, y1, x2, y2] = pairs[j];
+                    let p1 = a[(y + Math.round(x1 * sn + y1 * c)) * ww + x + Math.round(x1 * c - y1 * sn)], p2 = a[(y + Math.round(x2 * sn + y2 * c)) * ww + x + Math.round(x2 * c - y2 * sn)];
+                    if (p1 < p2)
+                        d[j >> 5] |= 1 << (j & 31);
+                }
+                points.push(x * s, y * s);
+                des.push(...d);
+                if (++count >= limit)
+                    break;
+            }
+        }
+        return { w, h, points: new Float32Array(points), desc: new Uint32Array(des) };
+    }
+    function pop(v) { v = v - ((v >>> 1) & 0x55555555); v = (v & 0x33333333) + ((v >>> 2) & 0x33333333); return Math.imul((v + (v >>> 4)) & 0x0f0f0f0f, 0x01010101) >>> 24; }
+    function match(ref, q) {
+        let a = ref.desc, b = q.desc, ps = ref.points, qs = q.points, ms = [];
+        if (a.length < 64 || b.length < 64)
+            return 0;
+        for (let i = 0; i < a.length; i += 8) {
+            let d1 = 103, d2 = 103, idx = -1;
+            const a0=a[i],a1=a[i+1],a2=a[i+2],a3=a[i+3],a4=a[i+4],a5=a[i+5],a6=a[i+6],a7=a[i+7];
+            for (let j = 0; j < b.length; j += 8) {
+                // Only distances below 103 can change the acceptance decision (d1 < 80, ratio .78).
+                // Stop summing as soon as the partial distance cannot improve the runner-up.
+                let d = pop(a0 ^ b[j]) + pop(a1 ^ b[j+1]) + pop(a2 ^ b[j+2]) + pop(a3 ^ b[j+3]);
+                if (d >= d2) continue;
+                d += pop(a4 ^ b[j+4]) + pop(a5 ^ b[j+5]);
+                if (d >= d2) continue;
+                d += pop(a6 ^ b[j+6]) + pop(a7 ^ b[j+7]);
+                if (d < d1) {
+                    d2 = d1;
+                    d1 = d;
+                    idx = j;
+                }
+                else if (d < d2)
+                    d2 = d;
+            }
+            if (d1 < 80 && d1 < .78 * d2) {
+                let p = i / 4, r = idx / 4;
+                ms.push([ps[p], ps[p + 1], qs[r], qs[r + 1], d1]);
+            }
+        }
+        if (ms.length < 12)
+            return 0;
+        ms.sort((a, b) => a[4] - b[4]);
+        let uniq = new Set();
+        ms = ms.filter(m => { let k = Math.round(m[2] / 3) + ':' + Math.round(m[3] / 3); if (uniq.has(k))
+            return false; uniq.add(k); return true; });
+        if (ms.length < 12)
+            return 0;
+        // RANSAC affine fit, includes mild perspective/skew; reject tiny-area sticker matches.
+        let best = 0, state = 1299;
+        function rand(n) { state = (Math.imul(state, 1664525) + 1013904323) >>> 0; return state % n; }
+        for (let t = 0; t < 160; t++) {
+            let u = ms[rand(ms.length)], v = ms[rand(ms.length)], z = ms[rand(ms.length)], x1 = v[0] - u[0], y1 = v[1] - u[1], x2 = z[0] - u[0], y2 = z[1] - u[1], det = x1 * y2 - x2 * y1;
+            if (Math.abs(det) < 100)
+                continue;
+            let a = ((v[2] - u[2]) * y2 - (z[2] - u[2]) * y1) / det, b = (x1 * (z[2] - u[2]) - x2 * (v[2] - u[2])) / det, c = ((v[3] - u[3]) * y2 - (z[3] - u[3]) * y1) / det, d = (x1 * (z[3] - u[3]) - x2 * (v[3] - u[3])) / det, dd = a * d - b * c;
+            if (dd < .07 || dd > 12 || Math.abs(a * d) + Math.abs(b * c) > dd * 2.5)
+                continue;
+            let count = 0, minx = Infinity, maxx = -Infinity, miny = Infinity, maxy = -Infinity;
+            for (let m of ms) {
+                let dx = m[0] - u[0], dy = m[1] - u[1], ex = a * dx + b * dy + u[2] - m[2], ey = c * dx + d * dy + u[3] - m[3];
+                if (ex * ex + ey * ey < 49) {
+                    count++;
+                    minx = Math.min(minx, m[0]);
+                    maxx = Math.max(maxx, m[0]);
+                    miny = Math.min(miny, m[1]);
+                    maxy = Math.max(maxy, m[1]);
+                }
+            }
+            if (count >= 12 && count / ms.length >= .32 && (maxx - minx) * (maxy - miny) > ref.w * ref.h * .045)
+                best = Math.max(best, count);
+        }
+        return best;
+    }
+    // Fast pass: check the current spread, next and previous spreads first.
+    // Ambiguous or weak results fall back to the original exhaustive comparison.
+    function identify(q, refs, preferred, forceFull) {
+        const scores=[]; let tested=0;
+        function check(r){scores.push({id:r.id,score:match(r.features,q)});tested++;}
+        function result(){scores.sort((a,b)=>b.score-a.score);let a=scores[0],b=scores[1];return {id:a&&a.score>=16&&(!b||a.score>=1.25*b.score)?a.id:null,score:a?a.score:0,second:b?b.score:0,tested:tested,total:refs.length};}
+        let i=refs.findIndex(r=>r.id===preferred),near=[];
+        if(!forceFull&&i>=0&&refs.length>3){
+            near=[refs[i],refs[i+1],refs[i-1]].filter(Boolean);
+            near.forEach(check);
+            let r=result();
+            if(r.id&&r.score>=45&&r.score>=2*Math.max(1,r.second))return r;
+        }
+        for(let r of refs)if(near.indexOf(r)<0)check(r);
+        return result();
+    }
+    root.EhonRecognition = { extract, identify, match };
+})(typeof self !== 'undefined' ? self : globalThis);
+
 (function(){'use strict';
 const $=id=>document.getElementById(id), a=$('audio');
 let data=null, book=null, current=-1, track=0, audioURL=null, imageURLs=[], generation=0, loading=false, ended=true;
@@ -49,8 +245,8 @@ function asset(path){let ext=path.split('.').pop().toLowerCase(),type={jpg:'imag
 function clearImages(){imageURLs.forEach(u=>URL.revokeObjectURL(u));imageURLs=[];}
 function tile(page,title,detail,onClick,cover){let b=document.createElement('button');b.className='tile'+(cover?' cover':'');let frame=document.createElement('div');frame.className='picture';let im=document.createElement('img');im.alt=title;im.loading='lazy';im.src=asset(page.image);imageURLs.push(im.src);frame.appendChild(im);let inf=document.createElement('div');inf.className='info';let txt=document.createElement('div'), strong=document.createElement('b'), small=document.createElement('small');strong.textContent=title;small.textContent=detail;txt.append(strong,small);inf.appendChild(txt);let mark=document.createElement('span');mark.className='playmark';mark.textContent=cover?'›':page.audio.length?'▶':'—';inf.appendChild(mark);b.append(frame,inf);b.addEventListener('click',onClick);return b;}
 function stop(){generation++;a.pause();a.removeAttribute('src');a.load();if(audioURL)URL.revokeObjectURL(audioURL);audioURL=null;ended=true;updatePlayer('停止中');}
-function showShelf(){stop();book=null;current=-1;clearImages();$('pages').textContent='';$('reader').hidden=true;$('shelf').hidden=false;$('back').hidden=true;$('player').hidden=true;$('books').textContent='';if(!data){let x=document.createElement('div');x.className='empty';x.textContent='教材ZIPを取り込むと、ここに表紙が並びます。';$('books').appendChild(x);return;}data.manifest.books.forEach(b=>{let cover=b.pages.find(p=>p.kind==='cover')||b.pages[0];$('books').appendChild(tile(cover,b.title,b.pages.filter(p=>p.audio.length).length+' ページ音声',()=>openBook(b),true));});window.scrollTo(0,0);}
-function openBook(b){stop();book=b;current=-1;clearImages();$('books').textContent='';$('shelf').hidden=true;$('reader').hidden=false;$('back').hidden=false;$('player').hidden=false;$('bookTitle').textContent=b.title;$('bookSub').textContent=b.pages.length+' 枚の画像｜ページをタップして再生';$('pages').textContent='';b.pages.forEach((p,i)=>{let el=tile(p,p.name,p.audio.length?p.audio.length+' 音声':'音声なし',()=>startPage(i),false);el.dataset.index=i;$('pages').appendChild(el);});updatePlayer('ページを選択');window.scrollTo(0,0);}
+function showShelf(){closeCamera();$('editor').hidden=true;stop();book=null;current=-1;clearImages();$('pages').textContent='';$('reader').hidden=true;$('shelf').hidden=false;$('back').hidden=true;$('player').hidden=true;$('books').textContent='';renderBooks();window.scrollTo(0,0);}
+function openBook(b){closeCamera();$('editor').hidden=true;stop();book=b;current=-1;clearImages();$('books').textContent='';$('shelf').hidden=true;$('reader').hidden=false;$('back').hidden=false;$('player').hidden=false;$('bookTitle').textContent=b.title;$('bookSub').textContent=b.pages.length+' 枚の画像｜ページをタップして再生';$('pages').textContent='';b.pages.forEach((p,i)=>{let el=tile(p,p.name,p.audio.length?p.audio.length+' 音声':'音声なし',()=>startPage(i),false);el.dataset.index=i;$('pages').appendChild(el);});updatePlayer('ページを選択');window.scrollTo(0,0);}
 function updatePlayer(s){let p=book&&book.pages[current];$('nowPage').textContent=p?p.name:'ページを選んでください';$('playState').textContent=s||'停止中';$('play').textContent=!ended&&!a.paused?'Ⅱ 一時停止':'▶ 再生';$('play').disabled=!p||!p.audio.length;$('replay').disabled=$('play').disabled;$('prev').disabled=!book||!book.pages.slice(0,Math.max(0,current)).some(x=>x.audio.length);$('next').disabled=!book||!book.pages.slice(current+1).some(x=>x.audio.length);Array.from($('pages').children).forEach((el,i)=>{el.classList.toggle('active',i===current);el.setAttribute('aria-pressed',String(i===current));});}
 function speed(){a.playbackRate=Number($('speed').value);a.defaultPlaybackRate=a.playbackRate;a.preservesPitch=true;a.webkitPreservesPitch=true;}
 function playTrack(g){if(g!==generation||!book)return;let p=book.pages[current];if(!p||track>=p.audio.length){ended=true;$('bar').style.width='100%';updatePlayer('再生完了');return;}if(audioURL)URL.revokeObjectURL(audioURL);audioURL=asset(p.audio[track]);a.src=audioURL;speed();ended=false;let promise=a.play();updatePlayer('再生中 '+(track+1)+'/'+p.audio.length);if(promise&&promise.catch)promise.catch(e=>{if(g===generation){updatePlayer('再生ボタンを押してください');}});}
@@ -58,11 +254,48 @@ function startPage(i){if(!book)return;stop();current=i;track=0;let p=book.pages[
 function move(dir){if(!book)return;for(let i=current+dir;i>=0&&i<book.pages.length;i+=dir){if(book.pages[i].audio.length){startPage(i);let el=$('pages').children[i];if(el)el.scrollIntoView({block:'nearest',behavior:'smooth'});break;}}}
 a.addEventListener('ended',()=>{if(ended||!book)return;track++;playTrack(generation);});a.addEventListener('playing',()=>{if(!ended&&book)updatePlayer('再生中 '+(track+1)+'/'+book.pages[current].audio.length);});a.addEventListener('timeupdate',()=>{if(!book||current<0)return;let p=book.pages[current];if(p.audio.length&&a.duration>0)$('bar').style.width=Math.min(100,100*(track+a.currentTime/a.duration)/p.audio.length)+'%';});a.addEventListener('error',()=>{if(audioURL&&!ended)updatePlayer('音声を再生できません');});
 $('back').onclick=showShelf;$('prev').onclick=()=>move(-1);$('next').onclick=()=>move(1);$('replay').onclick=()=>{if(current>=0)startPage(current);};$('speed').onchange=speed;$('play').onclick=()=>{if(!book||current<0)return;if(ended){startPage(current);return;}if(!a.paused){a.pause();updatePlayer('一時停止');}else{speed();let p=a.play();if(p&&p.catch)p.catch(()=>updatePlayer('再生できません'));}};
-function render(buffer){let next=EhonZip.parse(buffer);data=next;let total=data.manifest.books.reduce((n,b)=>n+b.pages.length,0);$('libcount').textContent=data.manifest.books.length+'冊・'+total+'枚';showShelf();return total;}
+function render(buffer){let next=EhonZip.parse(buffer);coverRefs=null;data=next;data.manifest.books.forEach(b=>{if(typeof b.stage!=='string')b.stage=b.title==='A New Dog'?'2':'';});let total=data.manifest.books.reduce((n,b)=>n+b.pages.length,0);$('libcount').textContent=data.manifest.books.length+'冊・'+total+'枚';showShelf();return total;}
 async function useBuffer(p,save){if(loading)return;loading=true;$('import').disabled=true;status('教材ZIPを読み込んでいます…');try{let buffer=await p;let total=render(buffer);let suffix='';if(save){try{await saveStored(buffer);}catch(e){suffix='（端末への保存に失敗。次回再取り込み）';}}status(data.manifest.books.length+'冊・'+total+'枚 読み込み完了'+suffix);}catch(e){status('取り込み失敗：'+(e.message||String(e))+'\nZIPを端末のDownloadに保存し、選び直してください。',true);}finally{loading=false;$('import').disabled=false;}}
-$('import').onclick=()=>{$('file').value='';$('file').click();};$('file').onchange=function(){let f=this.files[0];if(!f||loading)return;let p=readNow(f);useBuffer(p,true);};
+$('import').onclick=()=>{if(data&&!confirm('教材ZIPで本棚全体を置き換えます。スマホで追加・編集した本がある場合は先に「教材ZIPを書き出す」でバックアップしてください。続けますか？'))return;$('file').value='';$('file').click();};$('file').onchange=function(){let f=this.files[0];if(!f||loading)return;let p=readNow(f);useBuffer(p,true);};
 async function boot(){showShelf();$('import').disabled=true;try{let f=await readStored('ehon-shelf-v01');if(!f){f=await readStored('ehon-reader-v04');}if(f){await useBuffer(readNow(f),false);}else{status('「＋ 教材ZIP」からWindowsで作成したZIPを選択してください。');}}catch(e){status('保存済み教材を確認できません。教材ZIPを選択してください。');}finally{$('import').disabled=false;}}
-boot();if('serviceWorker' in navigator&&location.protocol!=='file:'){navigator.serviceWorker.register('./sw.js').catch(e=>console.warn('offline setup',e));}
+// Shelf metadata and registration; edited data is saved in the same private IndexedDB as v0.1.
+const stageOptions=['1','1+','2','3','4','5','6','7','8','9','10','11','12','13','14','15','16'];
+let draft=null,draftEntries=null,editIndex=-1,editURLs=[],preview=null,previewURL=null,camStream=null,camToken=0,camMode='',coverRefs=null,coverWorker=null,busyEdit=false;
+function button(label,fn){let b=document.createElement('button');b.className='btn';b.textContent=label;b.onclick=fn;return b;}
+function stageLabel(b){return b.stage?'Stage '+b.stage:'Stage 未設定';}
+function renderBooks(){let filter=$('stageFilter'),old=filter.value;filter.textContent='';let vals=Array.from(new Set((data?data.manifest.books:[]).map(b=>b.stage||''))).sort((a,b)=>a.localeCompare(b,undefined,{numeric:true}));[['','すべて'],['__unknown','未設定']].concat(vals.filter(Boolean).map(v=>[v,'Stage '+v])).forEach(x=>{let o=document.createElement('option');o.value=x[0];o.textContent=x[1];filter.appendChild(o);});filter.value=Array.from(filter.options).some(o=>o.value===old)?old:'';let q=$('titleFilter').value.toLowerCase(),root=$('books');root.textContent='';let list=(data?data.manifest.books:[]).filter(b=>(!filter.value||(filter.value==='__unknown'?!b.stage:b.stage===filter.value))&&b.title.toLowerCase().includes(q));list.forEach(b=>{let row=document.createElement('div');row.className='bookrow';let open=document.createElement('button');open.className='openbook';let title=document.createElement('b');title.textContent=b.title;let info=document.createElement('small');info.textContent=stageLabel(b)+' ・ '+b.pages.length+'枚';open.append(title,info);open.onclick=()=>openBook(b);row.append(open,button('編集',()=>beginEdit(b)));root.appendChild(row);});if(!list.length){let x=document.createElement('div');x.className='empty';x.textContent=data?'該当する絵本がありません。':'教材ZIPを取り込むか、新しい絵本を登録してください。';root.appendChild(x);} $('scanCover').disabled=!data||!data.manifest.books.length;$('exportBooks').disabled=!data||!data.manifest.books.length;}
+$('stageFilter').onchange=renderBooks;$('titleFilter').oninput=renderBooks;
+function uid(){return Date.now().toString(36)+'_'+Math.random().toString(36).slice(2);}
+function stopPreview(){if(preview){preview.pause();preview=null;}if(previewURL){URL.revokeObjectURL(previewURL);previewURL=null;}}
+function mime(path){let x=path.split('.').pop().toLowerCase();return {jpg:'image/jpeg',jpeg:'image/jpeg',png:'image/png',webp:'image/webp',mp3:'audio/mpeg',wav:'audio/wav',ogg:'audio/ogg',m4a:'audio/mp4',aac:'audio/aac'}[x]||'application/octet-stream';}
+function editAsset(path){return URL.createObjectURL(new Blob([draftEntries.get(path)],{type:mime(path)}));}
+function previewTrack(path){stopPreview();previewURL=editAsset(path);preview=new Audio(previewURL);preview.play().catch(e=>editMsg('試聴失敗：'+e.message));}
+function editMsg(s){$('editInfo').textContent=s;}
+function beginEdit(b){closeCamera();stop();stopPreview();clearImages();draft=b?JSON.parse(JSON.stringify(b)):{id:uid(),title:'',stage:'',pages:[],audioFiles:[]};draftEntries=new Map(data?data.entries:[]);draft.audioFiles=Array.from(new Set((draft.audioFiles||[]).concat(...draft.pages.map(p=>p.audio))));editIndex=draft.pages.length?0:-1;$('editTitle').value=draft.title;$('editStage').value=draft.stage||'';$('editHeading').textContent=b?'絵本を編集':'新しい絵本を登録';$('shelf').hidden=true;$('reader').hidden=true;$('player').hidden=true;$('back').hidden=true;$('editor').hidden=false;$('import').disabled=true;editMsg('最初の写真は表紙になります。撮影後に音声を設定できます。');renderEdit();window.scrollTo(0,0);}
+function renderEdit(){editURLs.forEach(u=>URL.revokeObjectURL(u));editURLs=[];let root=$('editPages');root.textContent='';draft.pages.forEach((p,i)=>{let el=document.createElement('button');el.className='editpage'+(i===editIndex?' active':'');let im=document.createElement('img');im.src=editAsset(p.image);editURLs.push(im.src);let t=document.createElement('small');t.textContent=p.name+' ・音声 '+p.audio.length;el.append(im,t);el.onclick=()=>{editIndex=i;renderEdit();};root.appendChild(el);});let p=draft.pages[editIndex];$('editSelection').hidden=!p;if(!p)return;$('editPageLabel').textContent=p.name+' の設定';$('editPageName').value=p.name;$('editKind').value=p.kind==='cover'?'cover':'page';$('pageUp').disabled=editIndex===0;$('pageDown').disabled=editIndex===draft.pages.length-1;renderAudio();}
+function renderAudio(){let p=draft.pages[editIndex];if(!p)return;let q=$('audioSearch').value.toLowerCase(),root=$('audioChoices');root.textContent='';draft.audioFiles.slice().sort((a,b)=>a.localeCompare(b,undefined,{numeric:true})).filter(path=>path.split('/').pop().toLowerCase().includes(q)).forEach(path=>{let row=document.createElement('div');row.className='audioitem';let t=document.createElement('span');t.textContent=path.split('/').pop();row.append(t,button('試聴',()=>previewTrack(path)),button('追加',()=>{p.audio.push(path);renderEdit();}));root.appendChild(row);});let seq=$('audioSequence');seq.textContent='';p.audio.forEach((path,i)=>{let row=document.createElement('div');row.className='audioitem';let t=document.createElement('span');t.textContent=(i+1)+'. '+path.split('/').pop();row.append(t,button('▶',()=>previewTrack(path)),button('↑',()=>{if(i){[p.audio[i-1],p.audio[i]]=[p.audio[i],p.audio[i-1]];renderEdit();}}),button('外す',()=>{p.audio.splice(i,1);renderEdit();}));seq.appendChild(row);});}
+function addPicture(bytes,ext,replace){let p=replace?draft.pages[editIndex]:null,path='mobile/'+draft.id+'/images/'+uid()+'.'+ext;draftEntries.set(path,new Uint8Array(bytes));if(p)p.image=path;else{let n=draft.pages.length;draft.pages.push({id:uid(),name:n===0?'表紙':'ページ '+String(n).padStart(2,'0'),kind:n===0?'cover':'page',image:path,audio:[]});editIndex=n;}renderEdit();editMsg(draft.pages.length+'枚登録済み（保存ボタンで確定）');}
+function choose(id){$(id).value='';$(id).click();}
+$('newBook').onclick=()=>beginEdit(null);$('editCurrent').onclick=()=>beginEdit(book);$('pickImages').onclick=()=>choose('imageInput');$('pickAudio').onclick=()=>choose('audioInput');$('replacePhoto').onclick=()=>choose('replaceInput');
+async function readPictures(input,replace){let files=Array.from(input.files);if(!files.length||!draft||busyEdit)return;let pending=files.map(f=>readNow(f));busyEdit=true;try{let buffers=await Promise.all(pending);for(let i=0;i<files.length;i++){let ext=files[i].name.split('.').pop().toLowerCase();if(!['jpg','jpeg','png','webp'].includes(ext))throw Error('JPEG・PNG・WebPを選択してください');addPicture(buffers[i],ext,replace);}}catch(e){editMsg('画像の読み込み失敗：'+e.message);}finally{busyEdit=false;}}
+$('imageInput').onchange=function(){readPictures(this,false);};$('replaceInput').onchange=function(){readPictures(this,true);};$('audioInput').onchange=async function(){let files=Array.from(this.files);if(!files.length||!draft||busyEdit)return;let reads=files.map(f=>readNow(f));busyEdit=true;try{let bs=await Promise.all(reads);files.forEach((f,i)=>{let name=f.name.replace(/[\\/]/g,'_');if(!/\.(mp3|wav|ogg|m4a|aac)$/i.test(name))return;let path=draft.audioFiles.find(a=>a.split('/').pop()===name);if(path&&!confirm(name+' を上書きしますか？'))return;if(!path){path='mobile/'+draft.id+'/audio/'+name;draft.audioFiles.push(path);}draftEntries.set(path,new Uint8Array(bs[i]));});renderEdit();editMsg(draft.audioFiles.length+'本の音声を登録しました。');}catch(e){editMsg('音声読み込み失敗：'+e.message);}finally{busyEdit=false;}};
+$('audioSearch').oninput=renderAudio;$('editPageName').onchange=function(){draft.pages[editIndex].name=this.value.trim()||'ページ';renderEdit();};$('editKind').onchange=function(){let p=draft.pages[editIndex];if(this.value==='cover')draft.pages.forEach(x=>{if(x.kind==='cover')x.kind='page';});p.kind=this.value;renderEdit();};$('clearSeq').onclick=()=>{draft.pages[editIndex].audio=[];renderEdit();};$('deletePage').onclick=()=>{if(confirm('このページ画像と音声の紐付けを削除しますか？')){draft.pages.splice(editIndex,1);editIndex=Math.min(editIndex,draft.pages.length-1);renderEdit();}};function moveEdit(d){let n=editIndex+d;if(n<0||n>=draft.pages.length)return;[draft.pages[n],draft.pages[editIndex]]=[draft.pages[editIndex],draft.pages[n]];editIndex=n;renderEdit();}$('pageUp').onclick=()=>moveEdit(-1);$('pageDown').onclick=()=>moveEdit(1);
+// ZIP writer: uncompressed ZIP, UTF-8 paths, CRC32 and a standard central directory.
+const crcTable=Array.from({length:256},(_,n)=>{for(let k=0;k<8;k++)n=(n&1)?0xedb88320^(n>>>1):n>>>1;return n>>>0;});function crc32(b){let c=0xffffffff;for(let v of b)c=crcTable[(c^v)&255]^(c>>>8);return (c^0xffffffff)>>>0;}
+function buildZip(manifest,entries){let enc=new TextEncoder(),files=new Map(),parts=[],central=[],offset=0,cs=0;files.set('manifest.json',enc.encode(JSON.stringify(manifest)));for(let b of manifest.books)for(let p of b.pages){files.set(p.image,entries.get(p.image));for(let a of p.audio)files.set(a,entries.get(a));}for(let b of manifest.books)for(let a of b.audioFiles||[])files.set(a,entries.get(a));if(files.size>10000)throw Error('ファイル数上限');for(let [name,bytes] of files){if(!bytes)throw Error('データ不足：'+name);let n=enc.encode(name),crc=crc32(bytes),l=new Uint8Array(30+n.length),v=new DataView(l.buffer);v.setUint32(0,0x04034b50,true);v.setUint16(4,20,true);v.setUint16(6,2048,true);v.setUint32(14,crc,true);v.setUint32(18,bytes.length,true);v.setUint32(22,bytes.length,true);v.setUint16(26,n.length,true);l.set(n,30);let c=new Uint8Array(46+n.length),w=new DataView(c.buffer);w.setUint32(0,0x02014b50,true);w.setUint16(4,20,true);w.setUint16(6,20,true);w.setUint16(8,2048,true);w.setUint32(16,crc,true);w.setUint32(20,bytes.length,true);w.setUint32(24,bytes.length,true);w.setUint16(28,n.length,true);w.setUint32(42,offset,true);c.set(n,46);parts.push(l,bytes);central.push(c);offset+=l.length+bytes.length;cs+=c.length;}let e=new Uint8Array(22),v=new DataView(e.buffer);v.setUint32(0,0x06054b50,true);v.setUint16(8,files.size,true);v.setUint16(10,files.size,true);v.setUint32(12,cs,true);v.setUint32(16,offset,true);if(offset+cs+22>320*1024*1024)throw Error('教材ZIPが320MBを超えています');let out=new Uint8Array(offset+cs+22),pos=0;for(let x of parts.concat(central,[e])){out.set(x,pos);pos+=x.length;}return out.buffer;}
+function finishEdit(){closeCamera();stopPreview();editURLs.forEach(u=>URL.revokeObjectURL(u));editURLs=[];draft=null;draftEntries=null;$('editor').hidden=true;$('import').disabled=false;showShelf();}
+$('cancelEdit').onclick=()=>{if(!busyEdit&&confirm('保存していない変更を破棄しますか？'))finishEdit();};$('saveBook').onclick=async()=>{if(!draft||busyEdit)return;draft.title=$('editTitle').value.trim();draft.stage=$('editStage').value.trim().replace(/^stage\s*/i,'');if(!draft.title||!draft.pages.length||!draft.pages.some(p=>p.kind==='cover')){editMsg('タイトルと表紙画像を登録してください。');return;}busyEdit=true;$('saveBook').disabled=true;try{let books=(data?data.manifest.books:[]).slice(),i=books.findIndex(b=>b.id===draft.id);if(i<0)books.push(draft);else books[i]=draft;let buffer=buildZip({version:1,books},draftEntries);let next=EhonZip.parse(buffer);await saveStored(buffer);data=next;coverRefs=null;$('libcount').textContent=books.length+'冊・'+books.reduce((n,b)=>n+b.pages.length,0)+'枚';finishEdit();status('保存完了。端末内に登録しました。');}catch(e){editMsg('保存できません：'+e.message);}finally{busyEdit=false;$('saveBook').disabled=false;}};
+$('exportBooks').onclick=()=>{try{let buffer=buildZip(data.manifest,data.entries),url=URL.createObjectURL(new Blob([buffer],{type:'application/zip'})),a=document.createElement('a');a.href=url;a.download='ehon_mobile_books.zip';a.click();setTimeout(()=>URL.revokeObjectURL(url),10000);}catch(e){status(e.message,true);}};
+function closeCamera(){camToken++;if(camStream){camStream.getTracks().forEach(t=>t.stop());camStream=null;}$('cameraVideo').srcObject=null;$('cameraPanel').hidden=true;$('capture').hidden=true;if(coverWorker){coverWorker.terminate();coverWorker=null;}camMode='';}
+async function openCamera(mode){closeCamera();let token=camToken;camMode=mode;$('cameraPanel').hidden=false;$('cameraTitle').textContent=mode==='scan'?'表紙スキャン（全冊から検索）':'ページ連続撮影';$('capture').hidden=mode==='scan';$('cameraInfo').textContent='カメラ準備中…';try{let stream=await navigator.mediaDevices.getUserMedia({video:{facingMode:{ideal:'environment'},width:{ideal:1280},height:{ideal:960}},audio:false});if(token!==camToken){stream.getTracks().forEach(t=>t.stop());return;}camStream=stream;let video=$('cameraVideo');video.srcObject=stream;await video.play();if(token!==camToken)return;$('cameraPanel').scrollIntoView({block:'start'});$('cameraInfo').textContent=mode==='scan'?'表紙を画面いっぱいに映してください。':'ページを映し、撮影ボタンを押してください。';if(mode==='scan')scanLoop(token);}catch(e){if(token===camToken)$('cameraInfo').textContent='カメラを開けません：'+e.message;}}
+function grayFrom(source){let w=source.videoWidth||source.naturalWidth||source.width,h=source.videoHeight||source.naturalHeight||source.height;if(!w||!h)throw Error('画像準備中');let r=Math.min(1,800/Math.max(w,h)),c=document.createElement('canvas');c.width=w=Math.round(w*r);c.height=h=Math.round(h*r);let ctx=c.getContext('2d');ctx.drawImage(source,0,0,w,h);let rgba=ctx.getImageData(0,0,w,h).data,g=new Uint8Array(w*h);for(let i=0,j=0;i<g.length;i++,j+=4)g[i]=(rgba[j]*77+rgba[j+1]*150+rgba[j+2]*29)>>8;return {gray:g,w,h};}
+async function coverGray(p){let u=asset(p.image);try{let im=new Image();await new Promise((res,rej)=>{im.onload=res;im.onerror=rej;im.src=u;});return grayFrom(im);}finally{URL.revokeObjectURL(u);}}
+async function scanLoop(token){try{let refs=coverRefs||[];$('cameraInfo').textContent='表紙の検索データを準備中…';if(!coverRefs)for(let b of data.manifest.books){if(token!==camToken)return;let p=b.pages.find(p=>p.kind==='cover');if(!p)continue;let g=await coverGray(p);refs.push({id:b.id,features:EhonRecognition.extract(g.gray,g.w,g.h)});await new Promise(r=>setTimeout(r,15));}if(token!==camToken)return;coverRefs=refs;let last=null,hits=0;while(token===camToken){let v=$('cameraVideo');if(v.readyState>=2){let g=grayFrom(v),r=EhonRecognition.identify(EhonRecognition.extract(g.gray,g.w,g.h),refs,null,true);if(r.id){hits=r.id===last?hits+1:1;last=r.id;if(hits>=2){let b=data.manifest.books.find(x=>x.id===r.id);if(b){closeCamera();openBook(b);status('表紙認識：'+b.title);return;}}}else{last=null;hits=0;}$('cameraInfo').textContent=r.id?'確認中：'+data.manifest.books.find(x=>x.id===r.id).title:'表紙を探しています… 本の全体を映してください。';}await new Promise(r=>setTimeout(r,500));}}catch(e){if(token===camToken)$('cameraInfo').textContent='表紙検索エラー：'+e.message;}}
+$('scanCover').onclick=()=>openCamera('scan');$('shootPages').onclick=()=>openCamera('capture');$('cameraClose').onclick=closeCamera;$('capture').onclick=async()=>{if(!draft||busyEdit||!camStream)return;let v=$('cameraVideo'),w=v.videoWidth,h=v.videoHeight;if(!w||!h)return;let token=camToken;busyEdit=true;try{let c=document.createElement('canvas'),scale=Math.min(1,1600/Math.max(w,h));c.width=Math.round(w*scale);c.height=Math.round(h*scale);c.getContext('2d').drawImage(v,0,0,c.width,c.height);let blob=await new Promise(res=>c.toBlob(res,'image/jpeg',.88));if(!blob)throw Error('撮影失敗');let bytes=await readNow(blob);if(token===camToken&&draft){addPicture(bytes,'jpg',false);$('cameraInfo').textContent=draft.pages.length+'枚撮影済み。次のページを開いてください。';}}catch(e){$('cameraInfo').textContent=e.message;}finally{busyEdit=false;}};
+for(let stage of stageOptions){let o=document.createElement('option');o.value=stage;$('stageList').appendChild(o);}
+window.addEventListener('pagehide',()=>{closeCamera();stopPreview();});
+
+boot();if('serviceWorker' in navigator&&location.protocol!=='file:'){navigator.serviceWorker.register('./sw.js?v=02').catch(e=>console.warn('offline setup',e));}
 })();
 
 </script></body></html>
